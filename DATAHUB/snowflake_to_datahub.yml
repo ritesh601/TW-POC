@@ -2,11 +2,11 @@ source:
   type: snowflake
   config:
     # Snowflake connection details
-    account_id: RTVJPGX-GM42890
-    username: Snowflake
-    password: Snowflake@10151
-    role: DATAHUBROLE
-    warehouse: COMPUTE_WH
+    account_id: ${SNOWFLAKE_ACCOUNT_IDENTIFIER}
+    username: ${SNOWFLAKE_USER}
+    password: ${SNOWFLAKE_PASSWORD}
+    role: ${SNOWFLAKE_DATAHUB_ROLE}
+    warehouse: ${SNOWFLAKE_WAREHOUSE}
 
     # Include metadata and lineage
     include_tables: true
