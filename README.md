@@ -1,7 +1,7 @@
 # TW-POC
 
-
 ## Prerequisites
+
 1. **Homebrew installed**:
 
 ```bash
@@ -10,6 +10,7 @@
 
 2. Snowflake access with a user/role that can create roles, warehouses, and grant privileges.
 
+---
 
 ## Step 1: Apply Snowflake Grants
 
@@ -58,13 +59,13 @@ GRANT IMPORTED PRIVILEGES ON DATABASE DATAHUB_DATABASE TO ROLE DataHubRole;
 GRANT SELECT, REFERENCES ON FUTURE TABLES IN SCHEMA DATAHUB_DATABASE.SAMPLE_DATA TO ROLE DataHubRole;
 ```
 
->  Replace `DATAHUB_DATABASE` and `SAMPLE_DATA` with your Snowflake database/schema.
+> Replace `DATAHUB_DATABASE` and `SAMPLE_DATA` and `DataHubRole` with your Snowflake database/schema/your role.
 
 ---
 
 ## Step 2: Update `snowflake_to_datahub.yml`
 
-Update the YAML in your config directory (`~/Documents/DATAHUB` by default) to reflect your Snowflake credentials and role:
+Update the YAML in your config directory (`~/Documents/DATAHUB/snowflake_to_datahub.yml` by default) to reflect your Snowflake credentials and role:
 
 ```yaml
 source:
@@ -98,7 +99,7 @@ sink:
 
 ---
 
-## Step 3: Run the Setup Script in terminal
+## Step 3: Run the Setup Script in Terminal
 
 1. Make the script executable:
 
@@ -109,7 +110,13 @@ chmod +x setup_datahub.sh
 2. Run the script (optional: provide config folder):
 
 ```bash
-./setup_datahub.sh /path/to/DATAHUB_CONFIG
+./setup_datahub.sh /path/to/DATAHUB/
+```
+
+Example:
+
+```bash
+./setup_datahub.sh /Users/riteshd/Documents/Repo/repo-poc/TW-POC/DATAHUB
 ```
 
 * Default config folder: `~/Documents/DATAHUB`
@@ -128,5 +135,4 @@ chmod +x setup_datahub.sh
 
 * Open [http://localhost:9002](http://localhost:9002) in your browser.
 * Check datasets, tables, views, and lineage.
-
 
